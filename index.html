@@ -1,0 +1,849 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>PayNova Global LLC</title>
+  <meta name="description" content="PayNova Global LLC is a woman-owned small business specializing in coffee kiosk operations, retail food service management, and business support services." />
+  <style>
+    :root {
+      --navy: #0f2747;
+      --blue: #1f5fae;
+      --light-blue: #edf4ff;
+      --green: #3d8b40;
+      --text: #1d2733;
+      --muted: #5b6673;
+      --white: #ffffff;
+      --border: #d9e2ec;
+      --shadow: 0 10px 30px rgba(15, 39, 71, 0.10);
+      --radius: 20px;
+      --max: 1180px;
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      font-family: Arial, Helvetica, sans-serif;
+      color: var(--text);
+      background: linear-gradient(180deg, #f7f9fc 0%, #ffffff 45%, #f4f7fb 100%);
+      line-height: 1.6;
+    }
+
+    a { color: inherit; text-decoration: none; }
+    img { max-width: 100%; display: block; }
+
+    .container {
+      width: min(calc(100% - 32px), var(--max));
+      margin: 0 auto;
+    }
+
+    .topbar {
+      background: var(--navy);
+      color: var(--white);
+      font-size: 14px;
+    }
+    .topbar .container {
+      display: flex;
+      justify-content: space-between;
+      gap: 16px;
+      padding: 10px 0;
+      flex-wrap: wrap;
+    }
+    .topbar a { color: var(--white); }
+
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background: rgba(255,255,255,0.95);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .nav {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+      padding: 16px 0;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      min-width: 0;
+    }
+
+    .brand-mark {
+      width: 52px;
+      height: 52px;
+      border-radius: 50%;
+      background: radial-gradient(circle at 30% 30%, #5ea3ff, #1f5fae 55%, #0f2747 100%);
+      position: relative;
+      box-shadow: var(--shadow);
+      flex: 0 0 auto;
+    }
+
+    .brand-mark::before {
+      content: "";
+      position: absolute;
+      inset: 10px;
+      border-radius: 50%;
+      border: 3px solid rgba(255,255,255,0.8);
+    }
+
+    .brand-mark::after {
+      content: "";
+      position: absolute;
+      width: 70px;
+      height: 20px;
+      left: -8px;
+      top: 16px;
+      border-radius: 50%;
+      border: 4px solid #64b34f;
+      border-color: #64b34f transparent #64b34f transparent;
+      transform: rotate(-18deg);
+      opacity: 0.95;
+    }
+
+    .brand-text h1 {
+      margin: 0;
+      font-size: 23px;
+      color: var(--navy);
+      line-height: 1.1;
+    }
+    .brand-text p {
+      margin: 2px 0 0;
+      font-size: 13px;
+      color: var(--muted);
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 18px;
+      flex-wrap: wrap;
+      justify-content: flex-end;
+    }
+
+    .nav-links a {
+      color: var(--navy);
+      font-weight: 700;
+      font-size: 15px;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 13px 20px;
+      border-radius: 999px;
+      font-weight: 700;
+      transition: transform 0.2s ease, box-shadow 0.2s ease, background 0.2s ease;
+      cursor: pointer;
+      border: none;
+    }
+    .btn:hover { transform: translateY(-1px); }
+
+    .btn-primary {
+      background: linear-gradient(135deg, var(--blue), var(--navy));
+      color: var(--white);
+      box-shadow: var(--shadow);
+    }
+    .btn-secondary {
+      background: var(--white);
+      color: var(--navy);
+      border: 1px solid var(--border);
+    }
+
+    .hero {
+      padding: 70px 0 34px;
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1.2fr 0.8fr;
+      gap: 28px;
+      align-items: stretch;
+    }
+
+    .hero-copy,
+    .hero-card,
+    .card,
+    .contact-card,
+    .cta {
+      background: rgba(255,255,255,0.94);
+      border: 1px solid rgba(217, 226, 236, 0.9);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+    }
+
+    .hero-copy {
+      padding: 42px;
+      background:
+        radial-gradient(circle at top right, rgba(31,95,174,0.12), transparent 30%),
+        radial-gradient(circle at bottom left, rgba(61,139,64,0.10), transparent 28%),
+        rgba(255,255,255,0.96);
+    }
+
+    .eyebrow {
+      display: inline-block;
+      background: var(--light-blue);
+      color: var(--blue);
+      padding: 8px 14px;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 700;
+      margin-bottom: 16px;
+    }
+
+    .hero h2 {
+      margin: 0;
+      font-size: clamp(34px, 5vw, 58px);
+      line-height: 1.05;
+      color: var(--navy);
+      letter-spacing: -1.2px;
+    }
+
+    .hero p.lead {
+      font-size: 18px;
+      color: var(--muted);
+      margin: 18px 0 0;
+      max-width: 60ch;
+    }
+
+    .hero-actions {
+      display: flex;
+      gap: 14px;
+      margin-top: 28px;
+      flex-wrap: wrap;
+    }
+
+    .quick-stats {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 14px;
+      margin-top: 28px;
+    }
+
+    .stat {
+      background: #f8fbff;
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 18px;
+    }
+
+    .stat strong {
+      display: block;
+      font-size: 26px;
+      color: var(--navy);
+      line-height: 1;
+      margin-bottom: 6px;
+    }
+
+    .stat span {
+      font-size: 14px;
+      color: var(--muted);
+      display: block;
+    }
+
+    .hero-card {
+      padding: 28px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      overflow: hidden;
+      position: relative;
+      background: linear-gradient(180deg, #0f2747 0%, #153561 100%);
+      color: var(--white);
+    }
+
+    .hero-card::after {
+      content: "";
+      position: absolute;
+      width: 220px;
+      height: 220px;
+      background: radial-gradient(circle, rgba(94,163,255,0.25), transparent 70%);
+      right: -40px;
+      top: -30px;
+      border-radius: 50%;
+    }
+
+    .hero-card h3 {
+      margin: 0 0 10px;
+      font-size: 28px;
+      position: relative;
+      z-index: 1;
+    }
+
+    .hero-card p,
+    .hero-card li {
+      color: rgba(255,255,255,0.92);
+      position: relative;
+      z-index: 1;
+    }
+
+    .checklist {
+      margin: 18px 0 0;
+      padding: 0;
+      list-style: none;
+      display: grid;
+      gap: 12px;
+    }
+
+    .checklist li {
+      padding-left: 28px;
+      position: relative;
+    }
+
+    .checklist li::before {
+      content: "✓";
+      position: absolute;
+      left: 0;
+      top: 0;
+      color: #8ae47c;
+      font-weight: 800;
+    }
+
+    section {
+      padding: 34px 0;
+    }
+
+    .section-heading {
+      margin-bottom: 20px;
+      display: flex;
+      align-items: end;
+      justify-content: space-between;
+      gap: 18px;
+      flex-wrap: wrap;
+    }
+
+    .section-heading h3 {
+      margin: 0;
+      font-size: 34px;
+      color: var(--navy);
+    }
+
+    .section-heading p {
+      margin: 8px 0 0;
+      color: var(--muted);
+      max-width: 58ch;
+    }
+
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 22px;
+    }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 22px;
+    }
+
+    .card {
+      padding: 26px;
+    }
+
+    .card h4 {
+      margin: 0 0 10px;
+      color: var(--navy);
+      font-size: 22px;
+    }
+
+    .card ul {
+      margin: 0;
+      padding-left: 18px;
+      color: var(--muted);
+    }
+
+    .pill-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    .pill {
+      padding: 12px 16px;
+      border-radius: 999px;
+      background: var(--light-blue);
+      color: var(--blue);
+      font-weight: 700;
+      font-size: 14px;
+      border: 1px solid #cfe0fb;
+    }
+
+    .timeline {
+      display: grid;
+      gap: 18px;
+    }
+
+    .timeline-item {
+      border-left: 4px solid var(--blue);
+      padding: 6px 0 6px 18px;
+    }
+
+    .timeline-item h4 {
+      margin: 0 0 6px;
+      color: var(--navy);
+      font-size: 20px;
+    }
+
+    .timeline-item p {
+      margin: 0;
+      color: var(--muted);
+    }
+
+    .data-list {
+      display: grid;
+      gap: 12px;
+    }
+
+    .data-row {
+      display: flex;
+      justify-content: space-between;
+      gap: 16px;
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 12px;
+    }
+
+    .data-row:last-child { border-bottom: none; padding-bottom: 0; }
+    .data-row span:first-child { color: var(--muted); }
+    .data-row span:last-child { color: var(--navy); font-weight: 700; text-align: right; }
+
+    .cta {
+      padding: 34px;
+      background: linear-gradient(135deg, rgba(15,39,71,0.98), rgba(31,95,174,0.95));
+      color: var(--white);
+    }
+
+    .cta h3 { margin: 0 0 8px; font-size: 34px; }
+    .cta p { margin: 0; color: rgba(255,255,255,0.92); }
+
+    .cta-actions {
+      margin-top: 20px;
+      display: flex;
+      gap: 14px;
+      flex-wrap: wrap;
+    }
+
+    .cta .btn-secondary {
+      background: rgba(255,255,255,0.12);
+      color: var(--white);
+      border-color: rgba(255,255,255,0.26);
+    }
+
+    .contact-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 22px;
+    }
+
+    .contact-card { padding: 28px; }
+
+    .contact-form {
+      display: grid;
+      gap: 14px;
+    }
+
+    .contact-form input,
+    .contact-form textarea {
+      width: 100%;
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 14px 16px;
+      font: inherit;
+      color: var(--text);
+      background: #fff;
+    }
+
+    .contact-form textarea {
+      min-height: 130px;
+      resize: vertical;
+    }
+
+    .note {
+      color: var(--muted);
+      font-size: 14px;
+      margin-top: 10px;
+    }
+
+    footer {
+      padding: 28px 0 50px;
+      color: var(--muted);
+      font-size: 14px;
+    }
+
+    .footer-grid {
+      display: flex;
+      justify-content: space-between;
+      gap: 16px;
+      align-items: center;
+      flex-wrap: wrap;
+      border-top: 1px solid var(--border);
+      padding-top: 20px;
+    }
+
+    .mobile-toggle {
+      display: none;
+      background: transparent;
+      border: none;
+      font-size: 26px;
+      color: var(--navy);
+      cursor: pointer;
+    }
+
+    @media (max-width: 960px) {
+      .hero-grid,
+      .grid-3,
+      .grid-2,
+      .contact-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .quick-stats { grid-template-columns: 1fr; }
+
+      .nav-links {
+        display: none;
+        width: 100%;
+        padding-top: 10px;
+      }
+
+      .nav-links.open {
+        display: flex;
+        flex-direction: column;
+        align-items: flex-start;
+      }
+
+      .mobile-toggle { display: block; }
+      .nav { flex-wrap: wrap; }
+      .hero-copy { padding: 30px; }
+    }
+
+    @media (max-width: 640px) {
+      .hero { padding-top: 40px; }
+      .hero h2 { font-size: 36px; }
+      .section-heading h3 { font-size: 28px; }
+      .cta h3 { font-size: 28px; }
+      .hero-copy, .hero-card, .card, .contact-card, .cta { border-radius: 18px; }
+      .topbar .container { padding: 8px 0; }
+    }
+  </style>
+</head>
+<body>
+  <div class="topbar">
+    <div class="container">
+      <div>Woman-Owned Small Business | High-Volume Café & Business Support Operations</div>
+      <div>
+        <a href="tel:+17204724811">720-472-4811</a>
+        &nbsp;|&nbsp;
+        <a href="mailto:eyerusalemasrade@gmail.com">eyerusalemasrade@gmail.com</a>
+      </div>
+    </div>
+  </div>
+
+  <header>
+    <div class="container nav">
+      <a class="brand" href="#home" aria-label="PayNova Global LLC Home">
+        <div class="brand-mark"></div>
+        <div class="brand-text">
+          <h1>PayNova Global LLC</h1>
+          <p>Café Operations • Food Service • Business Support</p>
+        </div>
+      </a>
+
+      <button class="mobile-toggle" aria-label="Toggle navigation" id="mobileToggle">☰</button>
+
+      <nav class="nav-links" id="navLinks">
+        <a href="#about">About</a>
+        <a href="#capabilities">Capabilities</a>
+        <a href="#performance">Performance</a>
+        <a href="#data">Company Data</a>
+        <a href="#contact" class="btn btn-primary">Contact</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="home">
+    <section class="hero">
+      <div class="container hero-grid">
+        <div class="hero-copy">
+          <div class="eyebrow">Serving high-traffic retail environments with confidence</div>
+          <h2>Operationally strong, customer-focused, and ready for growth.</h2>
+          <p class="lead">
+            PayNova Global LLC is a woman-owned small business with over 13 years of experience in high-volume coffee kiosk and beverage service operations. We deliver reliable retail food service management, customer support excellence, and scalable business solutions.
+          </p>
+
+          <div class="hero-actions">
+            <a class="btn btn-primary" href="#contact">Request a Capability Statement</a>
+            <a class="btn btn-secondary" href="#performance">View Past Performance</a>
+          </div>
+
+          <div class="quick-stats">
+            <div class="stat">
+              <strong>13+</strong>
+              <span>Years of café operations experience</span>
+            </div>
+            <div class="stat">
+              <strong>2</strong>
+              <span>Major shopping center operating environments</span>
+            </div>
+            <div class="stat">
+              <strong>WOSB</strong>
+              <span>Certification in process</span>
+            </div>
+          </div>
+        </div>
+
+        <aside class="hero-card">
+          <div>
+            <h3>Why partners choose PayNova</h3>
+            <p>We combine hands-on operational experience with dependable service delivery and growth-oriented leadership.</p>
+            <ul class="checklist">
+              <li>High-volume coffee kiosk and beverage operations</li>
+              <li>Retail food service management in busy locations</li>
+              <li>Inventory control, staffing, and customer service excellence</li>
+              <li>Ready for subcontracting and partnership opportunities</li>
+            </ul>
+          </div>
+          <div style="position:relative; z-index:1; margin-top:20px;">
+            <a class="btn btn-secondary" href="mailto:eyerusalemasrade@gmail.com?subject=PayNova%20Global%20Inquiry">Email Us</a>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <section id="about">
+      <div class="container">
+        <div class="section-heading">
+          <div>
+            <h3>About Us</h3>
+            <p>Built on proven commercial café operations and expanding into broader contracting and partnership opportunities.</p>
+          </div>
+        </div>
+        <div class="grid-2">
+          <div class="card">
+            <h4>Company Overview</h4>
+            <p>
+              PayNova Global LLC specializes in coffee kiosk operations, retail food service management, and administrative support services. Our business has developed strong experience serving branded coffee products in busy shopping environments while maintaining quality, speed, and customer satisfaction.
+            </p>
+            <p>
+              We are actively positioning the company for strategic partnerships with commercial and government buyers who value dependable, customer-facing operations.
+            </p>
+          </div>
+          <div class="card">
+            <h4>Target Agencies & Partners</h4>
+            <div class="pill-row">
+              <div class="pill">Department of Veterans Affairs</div>
+              <div class="pill">General Services Administration</div>
+              <div class="pill">Department of Homeland Security</div>
+              <div class="pill">Prime Contractors</div>
+              <div class="pill">Commercial Retail Partners</div>
+              <div class="pill">Food Service Operators</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="capabilities">
+      <div class="container">
+        <div class="section-heading">
+          <div>
+            <h3>Core Capabilities</h3>
+            <p>Practical services grounded in real operational experience.</p>
+          </div>
+        </div>
+        <div class="grid-3">
+          <div class="card">
+            <h4>Café & Beverage Operations</h4>
+            <ul>
+              <li>Coffee kiosk operations</li>
+              <li>Beverage preparation and service</li>
+              <li>Point-of-sale and cash handling</li>
+              <li>Customer flow management</li>
+            </ul>
+          </div>
+          <div class="card">
+            <h4>Retail Food Service Management</h4>
+            <ul>
+              <li>Inventory and supply coordination</li>
+              <li>Vendor communication</li>
+              <li>Staff training and supervision</li>
+              <li>Day-to-day site operations</li>
+            </ul>
+          </div>
+          <div class="card">
+            <h4>Business Support Services</h4>
+            <ul>
+              <li>Administrative support services</li>
+              <li>Operational process coordination</li>
+              <li>Scalable service support</li>
+              <li>Subcontracting readiness</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="performance">
+      <div class="container">
+        <div class="section-heading">
+          <div>
+            <h3>Past Performance</h3>
+            <p>Commercial experience that demonstrates reliability in high-traffic environments.</p>
+          </div>
+        </div>
+        <div class="grid-2">
+          <div class="card">
+            <h4>Aurora Town Center – Aurora, Colorado</h4>
+            <p>Providing branded coffee beverage service featuring Starbucks products in a busy mall setting.</p>
+            <ul>
+              <li>Managed daily coffee and beverage operations</li>
+              <li>Served customers in a high-volume retail environment</li>
+              <li>Handled inventory and supply procurement</li>
+            </ul>
+          </div>
+          <div class="card">
+            <h4>Potomac Mills Mall – Woodbridge, Virginia</h4>
+            <p>Coffee kiosk operations featuring Seattle’s Best Coffee products in a high-traffic shopping mall.</p>
+            <ul>
+              <li>Beverage and food preparation services</li>
+              <li>Retail sales and POS operations</li>
+              <li>Vendor coordination and inventory control</li>
+            </ul>
+          </div>
+        </div>
+        <div class="card" style="margin-top:22px;">
+          <h4>Growth Timeline</h4>
+          <div class="timeline">
+            <div class="timeline-item">
+              <h4>Established Operations</h4>
+              <p>Built long-term experience managing café and beverage operations in high-traffic retail settings.</p>
+            </div>
+            <div class="timeline-item">
+              <h4>Multi-Location Experience</h4>
+              <p>Expanded operating experience across Colorado and Virginia commercial environments.</p>
+            </div>
+            <div class="timeline-item">
+              <h4>Current Expansion</h4>
+              <p>Growing into strategic partnerships, supplier opportunities, and broader contracting channels.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="data">
+      <div class="container">
+        <div class="section-heading">
+          <div>
+            <h3>Company Data</h3>
+            <p>Quick facts for procurement teams, prime contractors, and potential partners.</p>
+          </div>
+        </div>
+        <div class="grid-2">
+          <div class="card">
+            <h4>Business Information</h4>
+            <div class="data-list">
+              <div class="data-row"><span>Business Name</span><span>PayNova Global LLC</span></div>
+              <div class="data-row"><span>Owner / CEO</span><span>Eyerusalem A. Halle</span></div>
+              <div class="data-row"><span>UEI</span><span>JAADU8LR5KG9</span></div>
+              <div class="data-row"><span>CAGE Code</span><span>16FZ8</span></div>
+              <div class="data-row"><span>Status</span><span>Registered in SAM.gov</span></div>
+              <div class="data-row"><span>Certification</span><span>WOSB in process</span></div>
+            </div>
+          </div>
+          <div class="card">
+            <h4>NAICS Codes</h4>
+            <div class="data-list">
+              <div class="data-row"><span>722513</span><span>Limited-Service Restaurants</span></div>
+              <div class="data-row"><span>722515</span><span>Snack and Beverage Bars</span></div>
+              <div class="data-row"><span>561110</span><span>Office Administrative Services</span></div>
+              <div class="data-row"><span>522390</span><span>Financial Transaction Processing</span></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <div class="container">
+        <div class="cta">
+          <h3>Ready to explore a partnership?</h3>
+          <p>PayNova Global LLC is open to subcontracting, supplier diversity, and commercial operating opportunities.</p>
+          <div class="cta-actions">
+            <a class="btn btn-secondary" href="mailto:eyerusalemasrade@gmail.com?subject=Capability%20Statement%20Request">Request Capability Statement</a>
+            <a class="btn btn-secondary" href="tel:+17204724811">Call 720-472-4811</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="contact">
+      <div class="container">
+        <div class="section-heading">
+          <div>
+            <h3>Contact</h3>
+            <p>Use the form below to prepare an email inquiry, or contact us directly by phone or email.</p>
+          </div>
+        </div>
+
+        <div class="contact-grid">
+          <div class="contact-card">
+            <h4 style="margin-top:0; color:var(--navy); font-size:24px;">Get in Touch</h4>
+            <p><strong>Owner / CEO:</strong> Eyerusalem A. Halle</p>
+            <p><strong>Phone:</strong> <a href="tel:+17204724811">720-472-4811</a></p>
+            <p><strong>Email:</strong> <a href="mailto:eyerusalemasrade@gmail.com">eyerusalemasrade@gmail.com</a></p>
+            <p><strong>Registered Address:</strong><br />5615 S Helena Ct<br />Centennial, CO 80015</p>
+            <p><strong>Mailing Address:</strong><br />14109 Silent Wood Way<br />North Potomac, MD 20878</p>
+          </div>
+
+          <div class="contact-card">
+            <h4 style="margin-top:0; color:var(--navy); font-size:24px;">Inquiry Form</h4>
+            <form class="contact-form" id="contactForm">
+              <input type="text" id="name" placeholder="Your name" required />
+              <input type="email" id="email" placeholder="Your email" required />
+              <input type="text" id="subject" placeholder="Subject" required />
+              <textarea id="message" placeholder="Tell us about your inquiry" required></textarea>
+              <button type="submit" class="btn btn-primary">Prepare Email</button>
+            </form>
+            <div class="note">This form opens your email app with the message prefilled. No separate hosting or database is required.</div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container footer-grid">
+      <div>© <span id="year"></span> PayNova Global LLC. All rights reserved.</div>
+      <div>Built for capability presentation, outreach, and business development.</div>
+    </div>
+  </footer>
+
+  <script>
+    const mobileToggle = document.getElementById('mobileToggle');
+    const navLinks = document.getElementById('navLinks');
+    mobileToggle.addEventListener('click', () => {
+      navLinks.classList.toggle('open');
+    });
+
+    document.getElementById('year').textContent = new Date().getFullYear();
+
+    document.getElementById('contactForm').addEventListener('submit', function (e) {
+      e.preventDefault();
+      const name = document.getElementById('name').value.trim();
+      const email = document.getElementById('email').value.trim();
+      const subject = document.getElementById('subject').value.trim();
+      const message = document.getElementById('message').value.trim();
+
+      const body = `Name: ${name}%0D%0AEmail: ${email}%0D%0A%0D%0A${encodeURIComponent(message)}`;
+      window.location.href = `mailto:eyerusalemasrade@gmail.com?subject=${encodeURIComponent(subject)}&body=${body}`;
+    });
+  </script>
+</body>
+</html>
